@@ -133,6 +133,14 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def build_resource_candidates(resource: str) -> list[str]:
+    candidates: list[str] = []
+    if resource.startswith("aws_"):
+        candidates.append(resource.removeprefix("aws_"))
+    candidates.append(resource)
+    return candidates
+
+
 def build_opener() -> urllib.request.OpenerDirector:
     opener = urllib.request.build_opener()
     opener.addheaders = [
@@ -143,10 +151,11 @@ def build_opener() -> urllib.request.OpenerDirector:
 
 
 def build_github_raw_doc_urls(version: str, resource: str) -> list[str]:
-    return [
-        f"{GITHUB_RAW_BASE_URL}/v{version}/{path_template.format(resource=resource)}"
-        for path_template in DOC_PATH_TEMPLATES
-    ]
+    urls: list[str] = []
+    for candidate in build_resource_candidates(resource):
+        for path_template in DOC_PATH_TEMPLATES:
+            urls.append(f"{GITHUB_RAW_BASE_URL}/v{version}/{path_template.format(resource=candidate)}")
+    return urls
 
 
 def fetch_text(opener: urllib.request.OpenerDirector, url: str) -> str:

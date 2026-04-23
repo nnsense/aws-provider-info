@@ -27,29 +27,29 @@ No external Python packages are required.
 ## Usage
 
 ```bash
-python3 aws_provider_info.py --resource db_instance --attribute manage_master_user_password
+python3 aws_provider_info.py --resource aws_db_instance --attribute manage_master_user_password
 ```
 
 Short flags are also supported:
 
 ```bash
-python3 aws_provider_info.py -r db_instance -a manage_master_user_password
+python3 aws_provider_info.py -r aws_db_instance -a manage_master_user_password
 ```
 
 If you only provide the resource, the script returns the first version where the resource documentation exists:
 
 ```bash
-python3 aws_provider_info.py -r db_instance
+python3 aws_provider_info.py -r aws_db_instance
 ```
 
 Example output:
 
 ```text
-Attribute 'manage_master_user_password' for resource 'db_instance' introduced in version 4.61.0
+Attribute 'manage_master_user_password' for resource 'aws_db_instance' introduced in version 4.61.0
 ```
 
 ```text
-Resource 'db_instance' introduced in version 3.0.0
+Resource 'aws_db_instance' introduced in version 3.0.0
 ```
 
 ## Documentation paths checked
@@ -60,3 +60,5 @@ The script currently checks these paths in each tagged version:
 - `docs/resources/<resource>.md`
 
 This covers the common documentation layouts used by the provider repository.
+
+Pass the resource name in its Terraform form, for example `aws_db_instance`.
