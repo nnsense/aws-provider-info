@@ -3,7 +3,7 @@
 This project contains a small Python script that finds the first `hashicorp/aws` provider version where a specific resource attribute appears in the provider documentation.
 It can also report the first version where the resource itself appears.
 
-By default the script uses unauthenticated GitHub API requests. This is usually enough, but if you need more than 60 requests per hour you can pass a GitHub token explicitly with `-t/--token`.
+By default the script uses unauthenticated GitHub API requests. This is usually enough, but if you need more than 60 requests per hour you can pass a GitHub token explicitly with `-t/--token`. For public repositories, the minimum required permission is `public_repo`; the broader `repo` permission includes it.
 
 The script uses GitHub as the source of truth:
 
