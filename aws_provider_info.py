@@ -25,7 +25,7 @@ SEMVER_RE = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$")
 
 def main() -> int:
     args = parse_args()
-    session = build_opener()
+    session = build_opener(args.token)
     cached_fetch_resource_doc = build_cached_fetch_resource_doc(session)
 
     versions = fetch_provider_versions(session)
@@ -130,6 +130,11 @@ def parse_args() -> argparse.Namespace:
         "--attribute",
         help="Attribute name to search for, for example 'manage_master_user_password'.",
     )
+    parser.add_argument(
+        "-t",
+        "--token",
+        help="Optional GitHub token used for authenticated API requests.",
+    )
     return parser.parse_args()
 
 
@@ -141,12 +146,15 @@ def build_resource_candidates(resource: str) -> list[str]:
     return candidates
 
 
-def build_opener() -> urllib.request.OpenerDirector:
+def build_opener(token: str | None) -> urllib.request.OpenerDirector:
     opener = urllib.request.build_opener()
-    opener.addheaders = [
+    headers = [
         ("User-Agent", "aws-provider-info/0.1"),
         ("Accept", "text/plain,application/json"),
     ]
+    if token:
+        headers.append(("Authorization", f"Bearer {token}"))
+    opener.addheaders = headers
     return opener
 
 

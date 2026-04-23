@@ -42,6 +42,12 @@ If you only provide the resource, the script returns the first version where the
 python3 aws_provider_info.py -r aws_db_instance
 ```
 
+If you want authenticated GitHub API requests, pass a token explicitly:
+
+```bash
+python3 aws_provider_info.py -r aws_db_instance -a manage_master_user_password -t "$GH_TOKEN"
+```
+
 Example output:
 
 ```text
